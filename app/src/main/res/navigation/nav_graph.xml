@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.shortcutpwahelper.ui.HomeFragment"
+        android:label="@string/nav_home"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/exportFragment"
+        android:name="com.example.shortcutpwahelper.ui.ExportFragment"
+        android:label="@string/nav_export"
+        tools:layout="@layout/fragment_export" />
+
+    <fragment
+        android:id="@+id/restoreFragment"
+        android:name="com.example.shortcutpwahelper.ui.RestoreFragment"
+        android:label="@string/nav_restore"
+        tools:layout="@layout/fragment_restore" />
+
+    <fragment
+        android:id="@+id/moreFragment"
+        android:name="com.example.shortcutpwahelper.ui.MoreFragment"
+        android:label="@string/nav_more"
+        tools:layout="@layout/fragment_more">
+        <action
+            android:id="@+id/action_more_to_developerSdk"
+            app:destination="@id/developerSdkFragment" />
+        <action
+            android:id="@+id/action_more_to_settings"
+            app:destination="@id/settingsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/developerSdkFragment"
+        android:name="com.example.shortcutpwahelper.ui.DeveloperSdkFragment"
+        android:label="@string/more_developer_sdk_title"
+        tools:layout="@layout/fragment_developer_sdk" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.shortcutpwahelper.ui.SettingsFragment"
+        android:label="@string/more_settings_title" />
+
+</navigation>

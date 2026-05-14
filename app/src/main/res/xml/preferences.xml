@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/pref_category_restore">
+
+        <SeekBarPreference
+            android:defaultValue="5"
+            android:key="pref_restore_delay"
+            android:max="15"
+            android:summary="@string/pref_restore_delay_summary"
+            android:title="@string/pref_restore_delay_title"
+            app:min="1"
+            app:showSeekBarValue="true" />
+
+        <EditTextPreference
+            android:defaultValue=""
+            android:key="pref_browser_component"
+            android:summary="@string/pref_browser_component_summary"
+            android:title="@string/pref_browser_component_title" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

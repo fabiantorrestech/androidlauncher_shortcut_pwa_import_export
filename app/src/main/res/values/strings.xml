@@ -1,0 +1,81 @@
+<resources>
+    <string name="app_name">ShortcutPorter</string>
+
+    <!-- Bottom nav labels -->
+    <string name="nav_home">Home</string>
+    <string name="nav_export">Export</string>
+    <string name="nav_restore">Restore</string>
+    <string name="nav_more">More</string>
+
+    <!-- Home fragment -->
+    <string name="home_launcher_label">Detected Launcher</string>
+    <string name="home_driver_label">Driver</string>
+    <string name="home_shizuku_label">Shizuku</string>
+    <string name="home_shizuku_granted">Granted</string>
+    <string name="home_shizuku_denied">Permission Denied</string>
+    <string name="home_shizuku_not_running">Not Running</string>
+    <string name="home_last_backup_label">Last Backup</string>
+    <string name="home_last_backup_never">Never</string>
+    <string name="home_launcher_unknown">Unknown</string>
+    <string name="home_grant_shizuku">Grant Shizuku Permission</string>
+    <string name="home_shizuku_rationale">ShortcutPorter needs Shizuku permission to read your launcher\'s shortcut database. Please grant it to continue.</string>
+
+    <!-- Export fragment -->
+    <string name="export_scan_button">Scan Launcher</string>
+    <string name="export_scanning">Scanning…</string>
+    <string name="export_empty">No web shortcuts found.\nMake sure Shizuku is running and you\'ve granted permission.</string>
+    <string name="export_found">%1$d shortcut(s) found</string>
+    <string name="export_button">Export to File</string>
+    <string name="export_select_all">Select All</string>
+    <string name="export_deselect_all">Deselect All</string>
+    <string name="export_error_shizuku">Shizuku is not available. Please start Shizuku and grant permission.</string>
+    <string name="export_error_no_driver">No supported launcher detected.</string>
+    <string name="export_success">Backup saved successfully.</string>
+    <string name="export_file_name">shortcuts_backup.json</string>
+
+    <!-- Restore fragment -->
+    <string name="restore_load_button">Load Backup File</string>
+    <string name="restore_loaded">%1$d shortcuts loaded from %2$s</string>
+    <string name="restore_method_generic">Generic (MacroDroid/Tasker automation)</string>
+    <string name="restore_method_direct">Direct — CCLauncher only</string>
+    <string name="restore_start_button">Start Restore</string>
+    <string name="restore_progress">Restoring %1$d of %2$d: %3$s</string>
+    <string name="restore_done">Restore complete.</string>
+    <string name="restore_error">Restore failed: %1$s</string>
+    <string name="restore_generic_info">MacroDroid/Tasker must be configured to send\n\'com.example.shortcutpwahelper.ACTION_RESTORE_NEXT\'\nafter each shortcut is installed.</string>
+    <string name="restore_direct_unavailable">Direct injection is only available for CCLauncher.</string>
+    <string name="restore_error_direct_root">Direct injection requires the launcher\'s ContentProvider to allow inserts. This may require root on some devices.</string>
+
+    <!-- More fragment -->
+    <string name="more_developer_sdk_title">Developer SDK</string>
+    <string name="more_developer_sdk_summary">Integration guide for launcher developers</string>
+    <string name="more_settings_title">Settings</string>
+    <string name="more_settings_summary">Restore delay, default browser</string>
+
+    <!-- Developer SDK fragment -->
+    <string name="sdk_title">Developer Integration Guide</string>
+    <string name="sdk_section_provider_title">1. ContentProvider Contract</string>
+    <string name="sdk_section_intent_title">2. Intent Format</string>
+    <string name="sdk_section_inject_title">3. Direct Injection Support</string>
+
+    <!-- Settings -->
+    <string name="pref_category_restore">Restore</string>
+    <string name="pref_restore_delay_title">Handshake timeout (seconds)</string>
+    <string name="pref_restore_delay_summary">Fallback delay before advancing to next shortcut if no broadcast is received</string>
+    <string name="pref_browser_component_title">Default browser component</string>
+    <string name="pref_browser_component_summary">e.g. com.android.chrome — used when backup has no browser info</string>
+
+    <!-- Launcher picker -->
+    <string name="home_change_launcher">Change</string>
+    <string name="home_picker_title">Select Launcher</string>
+    <string name="home_picker_auto_detect">Auto-detect (%1$s)</string>
+    <string name="home_picker_manual">Enter package name manually…</string>
+    <string name="home_picker_manual_title">Enter Launcher Package</string>
+    <string name="home_picker_manual_hint">e.g. com.cclauncher.android</string>
+    <string name="home_launcher_override_note">For restore to work correctly, the selected launcher must be your active default home app.</string>
+
+    <!-- Generic strings -->
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="error_generic">An unexpected error occurred.</string>
+</resources>

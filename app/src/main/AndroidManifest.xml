@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="rikka.shizuku.permission.API_23" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Declare intent queries for launcher packages so PackageManager returns them -->
+    <queries>
+        <package android:name="com.google.android.apps.nexuslauncher" />
+        <package android:name="com.nothing.launcher" />
+        <package android:name="bitpit.launcher" />
+        <package android:name="com.sec.android.app.launcher" />
+        <package android:name="com.cclauncher.android" />
+        <!-- Browsers for generic restore -->
+        <package android:name="com.android.chrome" />
+        <package android:name="org.chromium.chrome" />
+        <package android:name="com.brave.browser" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".ShortcutPorterApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ShortcutPWAHelper">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Shizuku provider — protected so only the Shizuku service can bind to it -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
+        <!-- Receives ACTION_RESTORE_NEXT from MacroDroid/Tasker to advance restore queue -->
+        <receiver
+            android:name=".restore.HandshakeReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.example.shortcutpwahelper.ACTION_RESTORE_NEXT" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>
